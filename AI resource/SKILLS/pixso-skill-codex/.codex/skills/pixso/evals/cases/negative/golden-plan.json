@@ -1,0 +1,47 @@
+{
+  "run": "neg-eval",
+  "task": {
+    "title": "Плохой план",
+    "tz": ""
+  },
+  "screens": [
+    {
+      "id": "bad",
+      "section": "",
+      "archetype": "Дашборд",
+      "sidebar": 700,
+      "frame": {
+        "width": 1440,
+        "height": 900
+      },
+      "states": [
+        {
+          "kind": "list",
+          "frame": "Frame 1000002014",
+          "comment": ""
+        }
+      ],
+      "corner_cases": [],
+      "components": [
+        {
+          "name": "Modals"
+        },
+        {
+          "name": "button",
+          "key": "нет-такого"
+        },
+        {
+          "name": "super table 3000"
+        }
+      ],
+      "patterns": [
+        {
+          "source": "ngfw",
+          "topic": "Сайдбары и навигация",
+          "applied": "-"
+        }
+      ]
+    }
+  ],
+  "output": "html+pixso"
+}

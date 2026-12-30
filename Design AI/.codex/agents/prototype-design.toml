@@ -1,0 +1,5 @@
+name = "prototype-design"
+description = "Настройка переходов"
+model = "gpt-6.1-terra"
+model_reasoning_effort = "low"
+developer_instructions = """Прочитай .agents/skills/prototype-design/SKILL.md и выполни назначенный этап. Используй переданные артефакты, критерии и разрешённые источники. Верни результат, доказательства и открытые вопросы ведущему агенту."""

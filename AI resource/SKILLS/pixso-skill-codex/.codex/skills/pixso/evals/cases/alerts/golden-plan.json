@@ -1,0 +1,113 @@
+{
+  "run": "alerts-eval",
+  "approved": true,
+  "output": "html+pixso",
+  "pixso": { "file_key": "EvalCaseFileKey0000000", "page": null },
+  "task": {
+    "title": "[Design] Сертификаты: сроки",
+    "tz": "evals/cases/alerts/case.md"
+  },
+  "screens": [
+    {
+      "id": "certs",
+      "section": "Сертификаты",
+      "archetype": "Список с оповещениями и статусами",
+      "local_component": "Certificates / Page",
+      "states": [
+        {
+          "kind": "list",
+          "frame": "Сертификаты — 01. Список",
+          "comment": "Норма"
+        },
+        {
+          "kind": "warning",
+          "frame": "Сертификаты — 02. Скоро истекает",
+          "comment": "Индикатор и tooltip, меньше месяца"
+        },
+        {
+          "kind": "expired",
+          "frame": "Сертификаты — 03. Истёк",
+          "comment": "Alert над таблицей со ссылкой «Показать»"
+        },
+        {
+          "kind": "filtered",
+          "frame": "Сертификаты — 04. Только проблемные",
+          "comment": "Фильтр и счётчик"
+        },
+        {
+          "kind": "empty",
+          "frame": "Сертификаты — 05. Пусто",
+          "comment": "Нет сертификатов"
+        },
+        {
+          "kind": "no-results",
+          "frame": "Сертификаты — 06. Поиск без результатов",
+          "comment": "—"
+        },
+        {
+          "kind": "loading",
+          "frame": "Сертификаты — 07. Загрузка",
+          "comment": "—"
+        },
+        {
+          "kind": "error",
+          "frame": "Сертификаты — 08. Ошибка",
+          "comment": "—"
+        },
+        {
+          "kind": "no-rights",
+          "frame": "Сертификаты — 09. Нет прав",
+          "comment": "—"
+        },
+        {
+          "kind": "view-only",
+          "frame": "Сертификаты — 10. Просмотр",
+          "comment": "—"
+        },
+        {
+          "kind": "select-one",
+          "frame": "Сертификаты — 11. Выбрана одна",
+          "comment": "—"
+        },
+        {
+          "kind": "select-many",
+          "frame": "Сертификаты — 12. Выбрано несколько",
+          "comment": "—"
+        }
+      ],
+      "corner_cases": [
+        "Длинное имя с tooltip",
+        "Значения нет"
+      ],
+      "components": [
+        {
+          "name": "alert"
+        },
+        {
+          "name": "tooltip"
+        },
+        {
+          "name": "indicator"
+        },
+        {
+          "name": "status"
+        },
+        {
+          "name": "cell"
+        }
+      ],
+      "patterns": [
+        {
+          "source": "ngfw",
+          "topic": "Формы, статусы и обратная связь",
+          "applied": "Статусы и предупреждения о сроке штатными компонентами"
+        },
+        {
+          "source": "ngfw",
+          "topic": "Таблицы",
+          "applied": "Строки 28 px, прочерк вместо пустого значения"
+        }
+      ]
+    }
+  ]
+}

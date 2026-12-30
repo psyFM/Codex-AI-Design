@@ -1,0 +1,24 @@
+{
+  "name": "hexa-ui-app",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@kaspersky/hexa-ui": "6.430.1",
+    "@kaspersky/hexa-ui-icons": "2.26.1",
+    "react": "17.0.2",
+    "react-dom": "17.0.2"
+  },
+  "devDependencies": {
+    "@types/react": "17.0.83",
+    "@types/react-dom": "17.0.25",
+    "@vitejs/plugin-react": "4.7.0",
+    "typescript": "5.8.3",
+    "vite": "6.4.4"
+  }
+}

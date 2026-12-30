@@ -1,0 +1,49 @@
+[Title] Общие формулировки в GUI
+[SublineHeader] Corp-NGFW
+[SublineHeaderLevel2] Exported on 2026-11-19 12:17:58
+[TOCHeading] Table of Contents
+[TOC1] No table of contents entries found.
+[] В тексте айек ставим точку.
+[] Черный тултип-подсказка без точки.
+[] Ошибки валидации и ошибки в поп-оверах без точки.
+[] Подпись-пояснялка под окном ввода серым текстов с точкой.
+[] Контекст
+[] Формулировка
+[] Скрин
+[] Тултип при задизейбленной кнопке создания сущности
+[] The limit on number of entities has been
+[] reached
+[] The limit on number of entities has been reached. To create a new entity, delete an existing one.
+[] Close without saving?
+[] All the changes will be lost.
+[] Cancel | Close
+[] Override settings?
+[] Settings won't be synchronized with the network template and won't be updated if the template is updated.
+[] Override | Cancel
+[] Restore template settings?
+[] If you proceed, the current settings will be overridden by the network template settings. You won't be able to restore the current settings.
+[] Restore | Cancel
+[] При выборе одной или нескольких сущностей и нажатии "Удалить"
+[] Delete selected <entities>?
+[] You can't restore deleted <entities>.
+[] Delete | Cancel
+[] Unable to delete selected <entities>
+[] The following <entities> that you are trying to delete were created in templates and can't be deleted:
+[] <list of entities>
+[] Unable to delete selected <entities>
+[] One or more selected <entities> are used in security, decryption or NAT rules. Remove these services from the following security, decryption or NAT rules, and try again:
+[] Серая подпись-пояснялка под полем ввода
+[] Сюда же дефолтное значение
+[] Enter a value from <1> to <2>.The default <file size/value> is <10 MB>.
+[] Use all | Don't use any
+[] Use in <entity> | Don't use
+[] All | Used
+[] Incorrect value
+[] Unable to save changes
+[] This field can't be empty
+[] Fill in at least one field
+[] Value must be unique
+[] The maximum length is {0} characters
+[] Incorrect file format
+[] The object can't be saved. The object limit has been reached
+[] The value must be a valid IPv4 address or a domain name

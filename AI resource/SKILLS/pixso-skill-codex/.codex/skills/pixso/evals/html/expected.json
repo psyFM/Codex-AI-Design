@@ -1,0 +1,5 @@
+{
+  "page": "bad.html",
+  "why": "Заведомо плохая страница: проверка вёрстки (scripts/html_lint.py) должна поймать все перечисленные правила. Нет правила в выводе — проверка сломалась.",
+  "must_find": ["overflow-x", "light-theme", "placeholder-text", "user-menu", "th-truncated", "th-gap", "field-left", "native-element"]
+}

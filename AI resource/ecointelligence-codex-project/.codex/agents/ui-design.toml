@@ -1,0 +1,4 @@
+name = "ui-design"
+description = "Макеты и дизайн-система"
+model_reasoning_effort = "medium"
+developer_instructions = """Прочитай .agents/skills/ui-design/SKILL.md и выполни назначенный этап. Используй переданные артефакты, критерии и разрешённые источники. Верни результат, доказательства и открытые вопросы ведущему агенту."""

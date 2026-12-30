@@ -1,0 +1,16 @@
+{
+ "validate_exit": 0,
+ "archetypes": [
+  "Контекстное меню строки"
+ ],
+ "min_frames": 12,
+ "states_required": [
+  "select-one",
+  "select-many"
+ ],
+ "keywords": [
+  "подменю|submenu",
+  "selected|выбрано|массов",
+  "enable|выключ|disabled"
+ ]
+}

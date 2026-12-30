@@ -1,0 +1,5 @@
+name = "requirements-analysis-turbo"
+description = "Только по явной команде пользователя «турбо». Анализ требований"
+model = "gpt-6.3-astra"
+model_reasoning_effort = "medium"
+developer_instructions = """Прочитай .agents/skills/requirements-analysis/SKILL.md и выполни назначенный этап. Используй переданные артефакты, критерии и разрешённые источники. Верни результат, доказательства и открытые вопросы ведущему агенту."""

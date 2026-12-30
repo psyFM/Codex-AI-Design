@@ -1,0 +1,278 @@
+{
+  "run": "edl-eval",
+  "approved": true,
+  "output": "html+pixso",
+  "task": {
+    "title": "[Design] External dynamic lists",
+    "tz": "evals/cases/edl/case.md",
+    "tfs": null
+  },
+  "pixso": {
+    "file_key": "DNSBrMMCPL4p3BLFjrAfpA",
+    "page": null
+  },
+  "entities": [
+    "External dynamic list"
+  ],
+  "questions": [
+    {
+      "q": "Частичное удаление: всё или ничего?",
+      "answer": "Допущение: всё или ничего, вопрос в отчёт"
+    }
+  ],
+  "assumptions": [
+    "Матрица прав не описана в ТЗ: роль без прав видит список только для чтения"
+  ],
+  "screens": [
+    {
+      "id": "edl-list",
+      "section": "EDL",
+      "archetype": "Список с тулбаром",
+      "local_component": "EDL / Page",
+      "states": [
+        {
+          "kind": "list",
+          "frame": "EDL — 01. Список",
+          "comment": "Список внешних динамических списков. Create активна, Edit и Delete серые без выбора"
+        },
+        {
+          "kind": "empty",
+          "frame": "EDL — 02. Пусто",
+          "comment": "Списков нет: плейсхолдер с кнопкой Create"
+        },
+        {
+          "kind": "search",
+          "frame": "EDL — 03. Поиск",
+          "comment": "Поиск по имени, найдено 2"
+        },
+        {
+          "kind": "no-results",
+          "frame": "EDL — 04. Поиск без результатов",
+          "comment": "Совпадений нет, таблица с плейсхолдером"
+        },
+        {
+          "kind": "loading",
+          "frame": "EDL — 05. Загрузка",
+          "comment": "Данные грузятся: скелет таблицы"
+        },
+        {
+          "kind": "error",
+          "frame": "EDL — 06. Ошибка загрузки",
+          "comment": "Сервер вернул ошибку: сообщение и Retry"
+        },
+        {
+          "kind": "no-rights",
+          "frame": "EDL — 07. Нет прав",
+          "comment": "Роль без прав на раздел: отказ на весь контент"
+        },
+        {
+          "kind": "view-only",
+          "frame": "EDL — 08. Только просмотр",
+          "comment": "Роль только чтения: Create, Edit, Delete скрыты"
+        },
+        {
+          "kind": "select-one",
+          "frame": "EDL — 09. Выбрана одна строка",
+          "comment": "Edit и Delete доступны"
+        },
+        {
+          "kind": "select-many",
+          "frame": "EDL — 10. Выбрано несколько строк",
+          "comment": "Delete доступна, Edit серая"
+        },
+        {
+          "kind": "columns",
+          "frame": "EDL — 11. Настройки столбцов",
+          "comment": "Сайдбар настроек столбцов"
+        }
+      ],
+      "corner_cases": [
+        "Длинное имя с обрезкой и tooltip",
+        "Лимит записей",
+        "Серверный поиск только по ="
+      ],
+      "components": [
+        {
+          "name": "toolbar"
+        },
+        {
+          "name": "🛠️ toolbar search"
+        },
+        {
+          "name": "cell"
+        },
+        {
+          "name": "cell header"
+        },
+        {
+          "name": "checkbox"
+        },
+        {
+          "name": "pagination"
+        },
+        {
+          "name": "placeholder"
+        },
+        {
+          "name": "page header"
+        }
+      ],
+      "patterns": [
+        {
+          "source": "ngfw",
+          "topic": "Таблицы: плотность и пустые значения",
+          "applied": "Строки 28 px, прочерк вместо пустого значения"
+        },
+        {
+          "source": "b2b",
+          "topic": "Тулбар таблицы",
+          "applied": "Create, Edit, Delete, поиск, обновление, настройки столбцов; Edit серая при выборе нескольких строк"
+        },
+        {
+          "source": "ds",
+          "topic": "Table: resizingMode scroll, rowMode compact",
+          "applied": "Компактные ячейки, горизонтальная прокрутка допустима"
+        }
+      ]
+    },
+    {
+      "id": "edl-form",
+      "section": "EDL",
+      "archetype": "Форма в сайдбаре",
+      "local_component": "EDL / Sidebar form",
+      "sidebar": 640,
+      "states": [
+        {
+          "kind": "create",
+          "frame": "EDL — 12. Создание (сайдбар)",
+          "comment": "Пустая форма, обязательные поля со звёздочкой"
+        },
+        {
+          "kind": "edit",
+          "frame": "EDL — 13. Правка (сайдбар)",
+          "comment": "Значения заполнены, подзаголовок с именем"
+        },
+        {
+          "kind": "view",
+          "frame": "EDL — 14. Просмотр (сайдбар)",
+          "comment": "Поля недоступны, футера нет"
+        },
+        {
+          "kind": "validation",
+          "frame": "EDL — 15. Ошибки валидации",
+          "comment": "Формат URL, обязательное поле, пересечение имён"
+        }
+      ],
+      "skip": {
+        "empty": "у формы нет пустого списка",
+        "no-results": "в форме нет поиска",
+        "select-one": "в форме нет выбора строк",
+        "select-many": "в форме нет выбора строк",
+        "no-rights": "показан на экране списка (EDL — 07)",
+        "view-only": "это состояние view",
+        "loading": "форма открывается мгновенно (допущение)",
+        "error": "ошибка сохранения показана в EDL — 15"
+      },
+      "corner_cases": [
+        "Максимум символов в имени",
+        "Одинаковые значения"
+      ],
+      "components": [
+        {
+          "name": "sidebar"
+        },
+        {
+          "name": "🛠️ screen overlay"
+        },
+        {
+          "name": "field"
+        },
+        {
+          "name": "input text"
+        },
+        {
+          "name": "input select"
+        },
+        {
+          "name": "button"
+        }
+      ],
+      "patterns": [
+        {
+          "source": "ngfw",
+          "topic": "Сайдбары и навигация",
+          "applied": "Сайдбар справа, размер 640, футер Save / Cancel"
+        },
+        {
+          "source": "gui",
+          "topic": "Ошибки валидации",
+          "applied": "Сообщение под полем по формулировкам GUI"
+        },
+        {
+          "source": "ds",
+          "topic": "FieldSet gridPreset",
+          "applied": "Пресет 4fr 8fr, интервал между полями 16 px"
+        }
+      ]
+    },
+    {
+      "id": "edl-delete",
+      "section": "EDL",
+      "archetype": "Окна удаления",
+      "local_component": "EDL / Modal",
+      "states": [
+        {
+          "kind": "confirm",
+          "frame": "EDL — 16. Удаление: подтверждение",
+          "comment": "Необратимое действие, фокус на Cancel"
+        },
+        {
+          "kind": "blocked-rules",
+          "frame": "EDL — 17. Отказ: используется в правилах",
+          "comment": "Список правил, которые используют запись"
+        },
+        {
+          "kind": "blocked-templates",
+          "frame": "EDL — 18. Отказ: используется в шаблонах",
+          "comment": "Список шаблонов"
+        }
+      ],
+      "skip": {
+        "empty": "окно",
+        "no-results": "окно",
+        "loading": "лоадер — открытый вопрос P5",
+        "error": "открытый вопрос P5",
+        "no-rights": "Delete скрыта без прав (EDL — 08)",
+        "view-only": "EDL — 08",
+        "select-one": "EDL — 09",
+        "select-many": "EDL — 10"
+      },
+      "corner_cases": [
+        "Часть записей удалить нельзя — вопрос ТЗ"
+      ],
+      "components": [
+        {
+          "name": "modal"
+        },
+        {
+          "name": "button"
+        },
+        {
+          "name": "🛠️ screen overlay"
+        }
+      ],
+      "patterns": [
+        {
+          "source": "ngfw",
+          "topic": "Формы, статусы и обратная связь",
+          "applied": "Подтверждение удаления и окно отказа с перечнем причин"
+        },
+        {
+          "source": "gui",
+          "topic": "Диалоги и тултипы",
+          "applied": "Заголовок, кнопки Delete и Cancel по формулировкам GUI"
+        }
+      ]
+    }
+  ]
+}

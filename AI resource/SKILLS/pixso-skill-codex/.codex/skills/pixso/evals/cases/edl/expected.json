@@ -1,0 +1,54 @@
+{
+ "validate_exit": 0,
+ "archetypes": [
+  "Список с тулбаром",
+  "Форма в сайдбаре",
+  "Окна удаления"
+ ],
+ "min_frames": 18,
+ "states_required": [
+  "empty",
+  "no-results",
+  "loading",
+  "error",
+  "no-rights",
+  "view-only",
+  "select-one",
+  "select-many"
+ ],
+ "sidebar": {
+  "edl-form": 640
+ },
+ "lint": {
+  "edl-2793-466411.json": {
+   "blocking": 1,
+   "score": 62
+  },
+  "suite-2801-540141.json": {
+   "blocking": 0,
+   "score": 100
+  },
+  "ipfix-340-442433.json": {
+   "blocking": 0,
+   "score": 85,
+   "layout": "ipfix-340-442433.check_layout.json"
+  },
+  "page-ipfix-0-1.json": {
+   "blocking": 0,
+   "score": 70
+  },
+  "page-edl-2793-466410.json": {
+   "blocking": 0,
+   "score": 91
+  }
+ },
+ "keywords": [
+  "созда|create",
+  "правк|редакт|edit",
+  "просмотр|view",
+  "удал|delete",
+  "правил|rule",
+  "шаблон|template",
+  "валидац|validation|ошибк"
+ ]
+}

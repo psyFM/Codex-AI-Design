@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Экоинтеллект — расчёт вреда почвам</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="top"><span class="brand" id="brand">экоинтеллект</span><span class="account"><b>ДМ</b> Дмитрий Громов</span></header>
+<nav class="rail" id="rail" aria-label="Разделы продукта"></nav>
+<main>
+  <header class="controls">
+    <div class="segments" aria-label="Объект расчёта"><button class="selected" aria-current="page">Почвы</button><button disabled>Воздух</button><button disabled>Недра</button><button disabled>Вода</button></div>
+    <div class="heading"><h1>Расчет вреда, причиненного почвам</h1><div class="actions"><button id="clear">Очистить</button><button id="calculate" class="primary">Рассчитать</button></div></div>
+    <div class="heading"><div class="year"><label>Год <input id="year" type="number" min="2000" max="2100" value="2025"></label><span class="deflator">Коэффициент дефлятор <b title="Демонстрационное значение из макета для 2025 года" id="deflator">2,35</b></span></div><div class="total">Общая сумма ущерба: <strong id="total" aria-live="polite">—</strong></div></div>
+  </header>
+  <div class="workspace">
+    <nav id="types" aria-label="Вид ущерба"></nav>
+    <section class="editor" id="editor" aria-label="Исходные данные"></section>
+    <aside class="results" aria-label="Результаты">
+      <div class="segments" id="result-tabs"><button data-view="current" aria-pressed="true">Текущий</button><button data-view="all" aria-pressed="false">По типам</button></div>
+      <div id="results" aria-live="polite"></div>
+    </aside>
+  </div>
+</main>
+<dialog id="confirm"><form method="dialog"><h2>Очистить расчет?</h2><p>Введенные данные и результаты по всем видам ущерба будут удалены.</p><div class="actions"><button value="cancel" autofocus>Отмена</button><button class="primary" value="clear">Очистить</button></div></form></dialog>
+</body>
+</html>

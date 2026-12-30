@@ -1,0 +1,4 @@
+name = "requirements-analysis"
+description = "Анализ требований"
+model_reasoning_effort = "medium"
+developer_instructions = """Прочитай .agents/skills/requirements-analysis/SKILL.md и выполни назначенный этап. Используй переданные артефакты, критерии и разрешённые источники. Верни результат, доказательства и открытые вопросы ведущему агенту."""

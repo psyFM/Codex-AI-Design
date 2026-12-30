@@ -1,0 +1,90 @@
+{
+  "run": "api-eval",
+  "approved": true,
+  "output": "html+pixso",
+  "pixso": { "file_key": "EvalCaseFileKey0000000", "page": null },
+  "task": {
+    "title": "[Design] Публичный API: ключи",
+    "tz": "evals/cases/stepwise/case.md"
+  },
+  "screens": [
+    {
+      "id": "api-key",
+      "section": "Создание API пользователя",
+      "archetype": "Пошаговый сценарий",
+      "local_component": "Users / API",
+      "states": [
+        {
+          "kind": "step1",
+          "frame": "API — 01. Список, быстрое действие",
+          "comment": "Шаг 1: API key в строке"
+        },
+        {
+          "kind": "step2",
+          "frame": "API — 02. Сайдбар ключа",
+          "comment": "Шаг 2: Regenerate и Revoke серые до генерации"
+        },
+        {
+          "kind": "step3",
+          "frame": "API — 03. Подтверждение",
+          "comment": "Шаг 3: warning-окно"
+        },
+        {
+          "kind": "step4",
+          "frame": "API — 04. Copy API key",
+          "comment": "Шаг 4: ключ показывается один раз"
+        },
+        {
+          "kind": "step5",
+          "frame": "API — 05. Тост",
+          "comment": "Шаг 5: успех"
+        },
+        {
+          "kind": "error",
+          "frame": "API — 06. Ошибка генерации",
+          "comment": "Ошибка сервера"
+        }
+      ],
+      "skip": {
+        "empty": "сценарий из списка пользователей, пустой список — в разделе Users",
+        "no-results": "то же",
+        "loading": "генерация мгновенная (допущение)",
+        "no-rights": "быстрое действие скрыто без прав — в Comment шага 1",
+        "view-only": "то же",
+        "select-one": "шаг 1",
+        "select-many": "массовой генерации нет"
+      },
+      "corner_cases": [
+        "После отзыва Revoke недоступна",
+        "Три пути к одному результату — один нарисован, остальные в Comment"
+      ],
+      "components": [
+        {
+          "name": "sidebar"
+        },
+        {
+          "name": "modal"
+        },
+        {
+          "name": "notification"
+        },
+        {
+          "name": "button"
+        }
+      ],
+      "sidebar": 640,
+      "patterns": [
+        {
+          "source": "b2b",
+          "topic": "Пошаговое действие",
+          "applied": "Шаги по порядку, на каждом шаге кнопки Back и Next"
+        },
+        {
+          "source": "ds",
+          "topic": "Sidebar",
+          "applied": "Шаги в сайдбаре нужного размера"
+        }
+      ]
+    }
+  ]
+}

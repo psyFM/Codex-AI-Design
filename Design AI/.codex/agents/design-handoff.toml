@@ -1,0 +1,5 @@
+name = "design-handoff"
+description = "Подготовка демонстрации"
+model = "gpt-6-luna"
+model_reasoning_effort = "low"
+developer_instructions = """Прочитай .agents/skills/design-handoff/SKILL.md и выполни назначенный этап. Используй переданные артефакты, критерии и разрешённые источники. Верни результат, доказательства и открытые вопросы ведущему агенту."""

@@ -1,0 +1,4 @@
+name = "design-critic"
+description = "Критика решений"
+model_reasoning_effort = "high"
+developer_instructions = """Прочитай .agents/skills/design-critic/SKILL.md и выполни назначенный этап. Используй переданные артефакты, критерии и разрешённые источники. Верни результат, доказательства и открытые вопросы ведущему агенту."""

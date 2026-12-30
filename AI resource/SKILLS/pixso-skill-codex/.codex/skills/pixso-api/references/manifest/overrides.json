@@ -1,0 +1,16 @@
+{
+ "_why": "Ручные решения дизайнера, которых нет в описаниях библиотек. Правится вручную, пересборка их не стирает.",
+ "react": {
+  "sidebar": "Sidebar",
+  "modal": "Modal",
+  "context_menu": "Dropdown",
+  "dropdown item": "Dropdown",
+  "section message": "SectionMessage",
+  "notification": "Notification",
+  "table settings": "Table"
+ },
+ "deprecated": {
+  "Modals": "старое окно: бери modal (каталог экранов, «Окна удаления»)",
+  "Master menu 16.0": "легаси [KSC] Menu & Hierarchy: бери NGFW navigation menu 2.1 (Collapsed) из [NGFW] Local components"
+ }
+}

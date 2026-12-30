@@ -1,0 +1,16 @@
+{
+ "validate_exit": 0,
+ "archetypes": [
+  "Список с оповещениями и статусами"
+ ],
+ "min_frames": 12,
+ "states_required": [
+  "empty",
+  "no-rights"
+ ],
+ "keywords": [
+  "истек|истёк|expired",
+  "проблемн|problem",
+  "скоро|предупрежд|warning|expiring"
+ ]
+}

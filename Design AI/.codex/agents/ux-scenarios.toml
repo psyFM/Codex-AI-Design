@@ -1,0 +1,5 @@
+name = "ux-scenarios"
+description = "Проектирование сценариев"
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+developer_instructions = """Прочитай .agents/skills/ux-scenarios/SKILL.md и выполни назначенный этап. Используй переданные артефакты, критерии и разрешённые источники. Верни результат, доказательства и открытые вопросы ведущему агенту."""

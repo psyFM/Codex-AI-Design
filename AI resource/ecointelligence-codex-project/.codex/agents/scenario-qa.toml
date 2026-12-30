@@ -1,0 +1,4 @@
+name = "scenario-qa"
+description = "Проверка прототипа"
+model_reasoning_effort = "medium"
+developer_instructions = """Прочитай .agents/skills/scenario-qa/SKILL.md и выполни назначенный этап. Используй переданные артефакты, критерии и разрешённые источники. Верни результат, доказательства и открытые вопросы ведущему агенту."""

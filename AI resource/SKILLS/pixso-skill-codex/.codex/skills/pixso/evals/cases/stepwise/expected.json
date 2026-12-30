@@ -1,0 +1,13 @@
+{
+ "validate_exit": 0,
+ "archetypes": [
+  "Пошаговый сценарий"
+ ],
+ "min_frames": 5,
+ "states_required": [],
+ "keywords": [
+  "шаг|step",
+  "copy|скопир|ключ",
+  "тост|toast|успех|notification"
+ ]
+}

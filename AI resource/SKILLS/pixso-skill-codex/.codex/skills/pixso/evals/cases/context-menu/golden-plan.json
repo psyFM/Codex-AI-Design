@@ -1,0 +1,113 @@
+{
+  "run": "ctx-eval",
+  "approved": true,
+  "output": "html+pixso",
+  "pixso": { "file_key": "EvalCaseFileKey0000000", "page": null },
+  "task": {
+    "title": "[Design] Контекстное меню правил",
+    "tz": "evals/cases/context-menu/case.md"
+  },
+  "screens": [
+    {
+      "id": "rules-ctx",
+      "section": "Контекстное меню",
+      "archetype": "Контекстное меню строки",
+      "local_component": "Rules / Page",
+      "states": [
+        {
+          "kind": "menu-one",
+          "frame": "Правила — 01. Меню строки",
+          "comment": "Правый клик по строке: Edit, Disable, Delete"
+        },
+        {
+          "kind": "submenu",
+          "frame": "Правила — 02. Подменю Move",
+          "comment": "Подменю справа, родитель state=active"
+        },
+        {
+          "kind": "menu-many",
+          "frame": "Правила — 03. Массовое меню",
+          "comment": "Заголовок Selected: 3, только массовые действия"
+        },
+        {
+          "kind": "menu-disabled-row",
+          "frame": "Правила — 04. Меню выключенной строки",
+          "comment": "Enable вместо Disable"
+        },
+        {
+          "kind": "empty",
+          "frame": "Правила — 05. Пусто",
+          "comment": "Правил нет"
+        },
+        {
+          "kind": "no-results",
+          "frame": "Правила — 06. Поиск без результатов",
+          "comment": "Совпадений нет"
+        },
+        {
+          "kind": "loading",
+          "frame": "Правила — 07. Загрузка",
+          "comment": "Скелет"
+        },
+        {
+          "kind": "error",
+          "frame": "Правила — 08. Ошибка",
+          "comment": "Ошибка сервера"
+        },
+        {
+          "kind": "no-rights",
+          "frame": "Правила — 09. Нет прав",
+          "comment": "Отказ"
+        },
+        {
+          "kind": "view-only",
+          "frame": "Правила — 10. Просмотр",
+          "comment": "Меню только с View"
+        },
+        {
+          "kind": "select-one",
+          "frame": "Правила — 11. Выбрана одна",
+          "comment": "Тулбар: все действия"
+        },
+        {
+          "kind": "select-many",
+          "frame": "Правила — 12. Выбрано несколько",
+          "comment": "Тулбар: только массовые"
+        }
+      ],
+      "corner_cases": [
+        "Правый клик по невыбранной строке выделяет её",
+        "Серые пункты с tooltip"
+      ],
+      "components": [
+        {
+          "name": "context_menu"
+        },
+        {
+          "name": "dropdown item"
+        },
+        {
+          "name": "toolbar"
+        },
+        {
+          "name": "cell"
+        },
+        {
+          "name": "checkbox"
+        }
+      ],
+      "patterns": [
+        {
+          "source": "ngfw",
+          "topic": "Таблицы",
+          "applied": "Меню строки и массовое меню для выбранных строк"
+        },
+        {
+          "source": "ds",
+          "topic": "Menu / Dropdown",
+          "applied": "Подменю и разделители штатными компонентами"
+        }
+      ]
+    }
+  ]
+}
